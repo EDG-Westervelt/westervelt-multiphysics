@@ -1,0 +1,25 @@
+# Serial against 2 and 4 MPI ranks: compare_mpi.py (docstring) on the branch simplify
+
+## disk (disk2d.py, LEVEL = 2, T = 1.5, SNAP = 0.25): serial run 3168 cells, 7 snapshots, t = 0.0..1.5
+2 ranks, history: mass 4.1e-13, tip_inflow 3.8e-14, C_max 8.2e-15, C_min 7.4e-05, v_max 1.2e-14, weight_min 4.4e-16, D_max 2.2e-14
+   u: norm 1.5e-15 (t = 1.00), point values 9.0e-15 (t = 1.00); at T: norm 0.0e+00, points 8.3e-15
+   v: norm 2.4e-15 (t = 1.50), point values 8.6e-15 (t = 1.00); at T: norm 2.4e-15, points 6.8e-15
+   C: norm 6.3e-14 (t = 1.25), point values 4.3e-13 (t = 0.50); at T: norm 6.1e-14, points 2.1e-13
+   wall time: serial 41 s, 2 ranks 25 s
+4 ranks, history: mass 4.3e-15, tip_inflow 3.0e-14, C_max 1.8e-14, C_min 4.4e-06, v_max 8.3e-15, weight_min 3.3e-16, D_max 1.5e-14
+   u: norm 7.1e-15 (t = 1.50), point values 5.9e-15 (t = 1.50); at T: norm 7.1e-15, points 5.9e-15
+   v: norm 7.7e-15 (t = 1.50), point values 6.3e-15 (t = 1.00); at T: norm 7.7e-15, points 3.5e-15
+   C: norm 1.8e-14 (t = 0.50), point values 1.1e-13 (t = 0.25); at T: norm 6.5e-15, points 4.5e-14
+   wall time: serial 41 s, 4 ranks 20 s
+
+## cube (cube3d.py, N = 8, T = 0.5): serial run 3072 cells, 11 snapshots, t = 0.0..0.5
+2 ranks, history: mass 3.1e-13, tip_inflow 4.0e-13, C_max 7.8e-14, C_min 1.9e-10, v_max 2.7e-07, weight_min 4.0e-09, D_max 2.6e-07
+   u: norm 5.5e-07 (t = 0.05), point values 3.6e-08 (t = 0.50); at T: norm 1.7e-08, points 3.6e-08
+   v: norm 7.9e-08 (t = 0.45), point values 5.6e-08 (t = 0.50); at T: norm 5.4e-08, points 5.6e-08
+   C: norm 1.3e-11 (t = 0.50), point values 1.6e-10 (t = 0.50); at T: norm 1.3e-11, points 1.6e-10
+   wall time: serial 63 s, 2 ranks 43 s
+4 ranks, history: mass 1.0e-12, tip_inflow 4.1e-13, C_max 3.4e-14, C_min 4.4e-10, v_max 3.4e-07, weight_min 3.7e-09, D_max 3.3e-07
+   u: norm 1.4e-06 (t = 0.05), point values 8.9e-08 (t = 0.45); at T: norm 1.1e-08, points 6.4e-08
+   v: norm 1.7e-07 (t = 0.40), point values 1.5e-07 (t = 0.50); at T: norm 1.5e-07, points 1.5e-07
+   C: norm 2.6e-11 (t = 0.50), point values 3.4e-10 (t = 0.50); at T: norm 2.6e-11, points 3.4e-10
+   wall time: serial 63 s, 4 ranks 25 s

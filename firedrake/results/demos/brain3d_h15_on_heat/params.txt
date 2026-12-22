@@ -1,0 +1,72 @@
+# brain3d_case_h15_on_heat.py
+# === parameters ===========================================================================================
+MESH = 'brain_h15.msh'
+ULTRASOUND = True        # False: no acoustics, v = 0 (the control run)
+HEAT = True              # Pennes equation (False: no heat solve, D independent of it)
+TAG = 'h15_on_heat'
+OVERWRITE = False        # True: replace the output of an earlier run with the same TAG
+Q_U, Q_C = 3, 2          # polynomial degrees of u (v: Q_U - 1) and of C and theta
+PERIODS = 50             # length of the run in acoustic periods (T = 500 us)
+SNAP_STEPS = 12          # drug steps between snapshots (0.4 periods: v does not alias to a standing picture)
+PER_PERIOD = 30          # drug steps per acoustic period
+RTOL = 1e-8              # relative tolerance of the drug and heat stage solves
+L0 = 0.1                 # code units: length (m)
+C0 = 1550.0              # and speed (m/s)
+# tissue tables, in the order grey matter, white matter, tumour (literature values; sources in the top-level README)
+C_SOUND = (1550.0, 1560.0, 1545.0)      # sound speed (m/s)
+B_DIFF = (1.159e-2, 1.774e-2, 1.150e-2)  # sound diffusivity at 100 kHz (m^2/s): b(1 MHz) f^(1.05 - 2)
+BETA_K = (1.92e-6, 1.95e-6, 1.89e-6)    # k = (1 + B/(2A))/c^2 (s^2/m^2)
+RHO = 1043.0             # density of all regions (kg/m^3)
+# transducer, on the brain surface (m); a window of radius 40 mm: 5 wavelengths across, Rayleigh gain 3.7
+FREQ = 1.0e5             # frequency (Hz)
+P_SOURCE = 2.5e6         # pressure amplitude at the middle of the window (Pa): g0/k of JNS
+WINDOW = (0.05803, 0.025, 0.070)        # middle of the window: where the beam axis leaves the brain
+RADIUS = 0.040           # radius of the window (ball around WINDOW)
+FOCUS = (0.010, 0.025, 0.070)           # focus of the delays: the tumour centre
+D_MAX = 0.0667           # delays tau = (D_MAX - |x - focus|)/C_REF: above the largest distance on every mesh, so that all
+                         # meshes start the same wave (checked below)
+T_RAMP = 2.0e-5          # smooth start-up over two periods (s)
+C_REF = 1550.0           # sound speed of the delays (m/s)
+A_FLOOR = 0.9            # smallest mass weight 1 - 2 k v the RK4 step allows (the run stops below it)
+# drug: values of the run, JNS scale
+D_DRUG = (5.0, 5.33, 4.67)              # diffusion D0 (m^2/s): 5 of JNS in grey matter, the tissue ratios of the literature values
+K_ELIM = (734.0, 734.0, 3024.0)         # elimination k_C (1/s), no counterpart in JNS: k_C T = 0.37, 1.5
+K_HYD = (2.0e-14, 2.0e-13, 2.0e-13)     # hydraulic conductivity (m^2/(Pa s)): only the ratios matter
+U_TIP = 650.0            # speed through the tip (m/s): the Darcy flow is about 10 m/s (v0 of JNS) at the tumour surface
+T_RAMP_C = 2.0e-5        # tip concentration C_in = 1 after a smooth ramp over T_RAMP_C (s, code time)
+# laws of the ultrasound on the drug, D = D0 (1 + gamma v^2) g(theta), w = w0 - k_w grad v: the effect comes from D
+V2_FOCUS = 3.93e7        # period mean of v^2 at the focus (m^4/s^4): the Rayleigh value, replaced after the calibration
+GAIN_D = 2.5             # D/D0 in the period mean at the focus
+WIND = 0.0               # off. Otherwise w -= k_r v grad u with this drift (m/s) for a plane wave of the mean V2_FOCUS
+K_W = 7.0e-6             # k_w (s): open; JNS has k_D rho = 1.04e-3 s
+# heat: real coefficients, the source of JNS
+Q_GAIN = 2086.0          # the source over the physical one: zeta rho = 2 x 1043
+RHO_CP = (3.86e6, 3.73e6, 3.85e6)       # volumetric heat capacity (J/(m^3 K))
+KAPPA_TH = (0.55, 0.48, 0.55)           # thermal conductivity (W/(m K))
+PERF = (4.45e4, 1.29e4, 6.46e4)         # perfusion w_b rho_b c_b (W/(m^3 K))
+# output
+CSTAR = (0.01, 0.03, 0.1, 0.3)          # thresholds of the volumes V(c*)
+THETA_STAR = (1.0, 5.0)                 # thresholds of the heated volumes (K)
+PROBES = ((0.010, 0.025, 0.070), (0.010, 0.025, 0.0725), (0.034, 0.025, 0.070), (-0.020, 0.025, 0.070))
+MEAN_FROM = 10           # v2mean: the mean of v^2 from this period on (the beam is steady from period 10)
+# === end of parameters ====================================================================================
+# === derived
+ranks = 384
+cells = 1730051
+h_min_mm = 0.25643693018255487
+h_max_mm = 3.918330296791373
+dt_s = 3.3333333333333335e-07
+M = 84
+dt_a_s = 3.968253968253969e-09
+dt_a_max_s = 3.977386016834002e-09
+T_s = 0.0005
+d_far_mm = 66.62194471558952
+dofs_u = 34601020
+dofs_v = 17300510
+dofs_C = 17300510
+shape_max = 4.442808057563713
+gamma_D = 3.816793893129771e-08
+k_r = 0.0
+tumour_volume_m3 = 8.836988683968586e-07
+code_md5 = '232276deabba813d6cc3d5725bb108b6'
+checkpoint = '/scratch/<netid>/westervelt/data/multiphysics/runs/brain3d_h15_on_heat/fields.h5'

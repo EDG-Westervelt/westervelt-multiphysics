@@ -1,0 +1,17 @@
+# Key versions used by this project, 2026-09-30 (full list of the Python packages: nots/constraints.txt)
+
+macOS 26.4.1 (arm64), Xcode 16.4, Homebrew 7.0.7
+Python 3.14.7
+PETSc v3.25.5 (PETSC_ARCH=arch-firedrake-default)
+open-mpi 5.0.11
+
+fenics-ufl==2025.3.0
+firedrake==2026.4.3
+firedrake-fiat==2026.4.0
+h5py==3.16.0
+matplotlib==3.11.2
+mpi4py==4.1.2
+numpy==2.5.3
+petsc4py==3.25.5
+scipy==1.18.1
+torch==2.14.1

@@ -1,0 +1,8 @@
+longest-edge bisection to edges <= 4.5 mm: 7851 -> 42777 COMSOL surface triangles
+projection: 1068 surface nodes onto the exact sphere / cylinder, move max 0.1465 mm, median 0.0368 mm; largest turn of a triangle normal 14.6 deg
+surface mesh: 43297 triangles (0.2 s)
+meshed in 10.7 s
+minSICN: min 0.2361, 1% 0.5556, median 0.8658, count < 0.1: 0, < 0.2: 0
+gamma: min 0.0847, 1% 0.4864, median 0.8442, count < 0.1: 1, < 0.2: 18
+mode keep: 247180 tetrahedra, 47613 nodes; h_bulk 3.0 mm, h_fine 1.0 mm, h_tip 0.5 mm
+wrote mesh/brain_tip_in_tumour_tets.msh

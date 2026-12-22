@@ -1,0 +1,19 @@
+# mms.py
+# === parameters ===========================================================================================
+CASE = "square"          # "square": unit square, N x N quadrilaterals (2D); "cube": unit cube, 6 N^3 tetrahedra (3D)
+Q_U, Q_C = 2, 1          # polynomial degrees of u (v: Q_U - 1) and of C
+NS = list(range(15, 26)) if CASE == "square" else [2, 3, 4, 6]   # the meshes, h = 1/N
+TAG = f"{CASE}_qu{Q_U}qc{Q_C}"                                   # name of the study
+OVERWRITE = True         # True: replace the output of an earlier study with the same TAG
+T = 0.2                  # final time
+M = 6                    # acoustic RK4 steps per CD step (a multiple of 3)
+DT_FAC = 10.0            # CFL factor of the RK4 bound h/(DT_FAC c_max q_u^2)
+ALPHA = 1e-9             # constant attenuation (small alpha only)
+K_W = 0.007              # w = w0 - K_W grad(u_t) (0: no velocity coupling)
+GAMMA_D = 0.06           # D = D0 (1 + GAMMA_D v^2)
+ETA_FAC = 10.0           # penalty factor of the drug and heat (transport.py, heat.py)
+HEAT = False             # the manufactured heat equation (degree Q_C) and D(theta) in the drug
+K_R, K_G = 0.0, 0.0      # radiation-force drifts w -= K_R v grad u + K_G v grad v (0: left out of the forms)
+# === end of parameters ====================================================================================
+# === derived
+ranks = 4

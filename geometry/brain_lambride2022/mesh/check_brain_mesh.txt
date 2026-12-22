@@ -1,0 +1,30 @@
+cell: tetrahedron, gdim 3, 247180 cells, 47613 vertices
+cell tags (Cell Sets) [1, 2, 3] | facet tags (Face Sets) [1, 2, 3, 10, 11]
+
+volume tag        new [cm^3]    COMSOL [cm^3]   rel. diff
+GRAY      1       615.8062       615.8089   -0.000%
+WHITE     2       758.9412       758.9595   -0.002%
+TUMOUR    3         0.8794         0.8711   +0.948%
+all           1375.6267 (sum of tags 1375.6267); catheter (COMSOL domain 4, removed) 0.2584
+exact tumour (ball r = 6 mm minus the catheter part 17.002 mm^3): 0.8878 cm^3
+
+surface tag              measure   new [cm^2]   COMSOL [cm^2]   rel. diff   exact [cm^2]
+BRAIN_SURFACE   1       ds     707.78546     707.78546    +0.000%   -
+WALL            2       ds       3.02420       2.99259    +1.056%   -
+TIP             3       ds       0.06953       0.06988    -0.500%   0.07069
+GW             10       dS     686.64743     686.64743    +0.000%   -
+TUMOUR_SURFACE 11       dS       4.43168       4.40413    +0.625%   4.45207
+all ds 710.87919 = ds(1)+ds(2)+ds(3) 710.87919; ds on interior tags 0, dS on exterior tags 0 (these two checks make Firedrake warn
+'Subdomain (...) is empty' five times, as they should)
+
+new mesh: 305947 edges, length min 0.2345 / 1% 0.9206 / median 3.8040 / max 7.3461 mm
+radius ratio 3 r_in/R_circ: min 0.0847, 1% 0.4864, median 0.8442; cells with ratio < 0.1: 1, < 0.2: 18
+inradius min 0.0487 mm, cell volume min 0.006699 mm^3
+median cell edge: in the bulk (> 15 mm from tumour/catheter) 3.899 mm, near (< 1 mm, incl. the tumour) 1.150 mm
+COMSOL tet  :  67610 elements, shortest edge 0.0774 mm, median of per-element min 2.2620 mm
+COMSOL prism:  20610 elements, shortest edge 0.0138 mm, median of per-element min 0.0783 mm
+COMSOL pyr  :     94 elements, shortest edge 0.1991 mm, median of per-element min 0.2748 mm
+COMSOL hex  :    216 elements, shortest edge 0.0175 mm, median of per-element min 0.0415 mm
+COMSOL tets: inradius min 0.0056 mm, radius ratio min 0.0229
+
+h_min (shortest edge, the h_min of acoustic_dt): new 0.2345 mm, COMSOL 0.0138 mm (tets only 0.0774 mm) -> explicit acoustic step about 17.0 times larger (3.0 times vs the COMSOL tets alone); inradius: new 0.0487, COMSOL tets 0.0056 mm

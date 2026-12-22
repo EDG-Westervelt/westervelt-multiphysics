@@ -1,0 +1,24 @@
+== brain_h8.msh
+longest-edge bisection to edges <= 8.0 mm: 7851 -> 14790 COMSOL surface triangles
+surface mesh: 13748 triangles (0.1 s)
+meshed in 1.7 s
+minSICN: min 0.2132, 1% 0.4507, median 0.7672, count < 0.1: 0, < 0.2: 0
+gamma: min 0.1275, 1% 0.3855, median 0.7264, count < 0.1: 0, < 0.2: 9
+mode keep: 40664 tetrahedra, 8823 nodes; h_bulk 8.0 mm, h_fine 2.5 mm, h_tip 1.0 mm
+wrote h8.msh
+== brain_h2.msh
+longest-edge bisection to edges <= 3.0 mm: 7851 -> 101101 COMSOL surface triangles
+surface mesh: 102553 triangles (0.5 s)
+meshed in 40.3 s
+minSICN: min 0.2053, 1% 0.5835, median 0.8816, count < 0.1: 0, < 0.2: 0
+gamma: min 0.0787, 1% 0.5106, median 0.8622, count < 0.1: 1, < 0.2: 14
+mode keep: 783681 tetrahedra, 145579 nodes; h_bulk 2.0 mm, h_fine 0.8 mm, h_tip 0.5 mm
+wrote h2.msh
+== brain_h15.msh
+longest-edge bisection to edges <= 2.2 mm: 7851 -> 173455 COMSOL surface triangles
+surface mesh: 175821 triangles (0.9 s)
+meshed in 100.6 s
+minSICN: min 0.2195, 1% 0.6010, median 0.8918, count < 0.1: 0, < 0.2: 0
+gamma: min 0.0912, 1% 0.5306, median 0.8740, count < 0.1: 4, < 0.2: 23
+mode keep: 1730051 tetrahedra, 315229 nodes; h_bulk 1.5 mm, h_fine 0.7 mm, h_tip 0.5 mm
+wrote h15.msh

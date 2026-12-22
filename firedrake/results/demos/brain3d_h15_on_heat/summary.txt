@@ -1,0 +1,26 @@
+brain3d_h15_on_heat: 1730051 tetrahedra, 384 ranks, T = 500 us, dt_a = 3.968e-09 s, M = 84, 42043 s
+mean v^2 at the focus 4.49e+07 m^4/s^4 (V2_FOCUS = 3.93e+07); amplitude gain there 3.953 (nots/rayleigh.py), RMS 6.989 MPa, peak RMS 8.107 MPa at (21.6, 25.2, 71.5) mm, 11.7 mm from the focus
+intensity 4065.8 W/cm^2 at the peak, 2272.8 W/cm^2 mean in the tumour; -6 dB volume 6.79 cm^3, of the tumour 1.000 inside it; mean D/D0 in the tumour 2.289, volume with mean D/D0 >= 1.5 8.43 cm^3
+probe focus: amplitude 10.916 MPa = gain 4.366; 2f/f 0.117, 3f/f 0.017
+probe tip: amplitude 10.537 MPa = gain 4.215; 2f/f 0.124, 3f/f 0.020
+probe before: amplitude 7.359 MPa = gain 2.944; 2f/f 0.041, 3f/f 0.003
+probe behind: amplitude 5.574 MPa = gain 2.229; 2f/f 0.133, 3f/f 0.024
+focus amplitude, last 10 periods over periods 20-30: 0.9999
+at T: mass 4.04022e-05 m^3, in the tumour 2.02986e-07; budget (mass - inflow + decay)/mass 1.01e-06
+smallest C over the last 10 periods 5.326e-03: claim V(c*) only for c* above 0.016
+mass by region: grey 1.6428e-05, white 2.3771e-05, tumour 2.0299e-07 (0.005 of all); negative part 0.000e+00
+tumour: C in [0.1530, 0.9892], mean 0.2297, exposure 101.73 us; mean C on the brain surface 2.463e-02
+C in [-1.143e-11, 0.9902]; peak pressure +12.260 / -10.802 MPa, MI 34.2; acoustic energy at T 0.3454 J; smallest weight 0.9548, largest D/D0 9.024
+cloud: spread about the tip 53.12 mm, along the beam 28.66, across 31.21, along the catheter 26.25 mm; centroid (3.83, 19.14, 57.23) mm
+c* = 0.01: equivalent radius 68.5 mm; 90 % of the tumour at t = 12 us
+c* = 0.03: equivalent radius 47.8 mm; 90 % of the tumour at t = 20 us
+c* = 0.1: equivalent radius 15.8 mm; 90 % of the tumour at t = 64 us
+c* = 0.3: equivalent radius 2.9 mm; 90 % of the tumour at t = nan us
+rise 18.754 K at T, 18.754 K at most, at (21.6, 25.2, 71.5) mm, t = 500 us; mean in the tumour 6.770 K, largest 10.511 K; mean in grey 0.065 K, white 0.227 K; smallest -9.46e-10 K
+rise >= 1.0 K: 51.29 cm^3, of the tumour 1.000
+rise >= 5.0 K: 5.07 cm^3, of the tumour 0.901
+c* = 0.01: V 1344.428 / 710.952 cm^3 (ratio 1.891), tumour reached 1.000 / 1.000, time to coverage 288 of 500 us
+c* = 0.03: V 456.683 / 82.446 cm^3 (ratio 5.539), tumour reached 1.000 / 1.000, time to coverage 148 of 500 us
+c* = 0.1: V 16.493 / 1.270 cm^3 (ratio 12.990), tumour reached 1.000 / 0.758, time to coverage 60 of 500 us
+c* = 0.3: V 0.098 / 0.049 cm^3 (ratio 1.994), tumour reached 0.111 / 0.056, time to coverage 64 of 500 us
+mass 2.2149 of the control; spread 0.997 of the control; centroid moved (0.470, 0.253, -0.172) mm

@@ -1,0 +1,52 @@
+# cube3d.py
+# === parameters ===========================================================================================
+ULTRASOUND = True        # transducer on (amplitude AMP) or off (amplitude 0: the control run)
+W0 = "uniform"           # background velocity w0: "uniform" (0, 0, -U_TIP) or "darcy" (Darcy flow out of the tip)
+N = 16
+TAG = 'N16_us_on'
+OVERWRITE = False        # True: replace the output of an earlier run with the same TAG
+Q_U, Q_C = 3, 2          # polynomial degrees of u (v: Q_U - 1) and of C (f = 4 needs Q_U = 3 on N = 8)
+T = 4.0
+SNAP = 0.05              # time between snapshots (checkpoint, history row); a multiple of the CD step
+PER_PERIOD = 60          # CD steps per acoustic period: dt = 1/(FREQ PER_PERIOD)
+RTOL = 1e-8              # relative tolerance of the drug and heat stage solves (GMRES; mms.py: 1e-12)
+# acoustics
+BETA = 1.0
+AMP = 0.1                # transducer velocity amplitude
+FREQ = 4.0               # frequency (period 0.25, wavelength about 0.25)
+T_RAMP = 0.25            # smooth start-up of the transducer over T_RAMP
+SRC_RADIUS = 0.4         # radius of the transducer disc on z = 0, centre (0.5, 0.5, 0)
+FOCUS = (0.5, 0.5, 0.75)
+C_REF = 1.0              # sound speed of the delays
+A_FLOOR = 0.1
+CONST_MATERIAL = (1.0, 1e-6)
+# drug transport
+D0 = 5e-3
+GAMMA_D = 300.0
+U_TIP = 0.1              # speed of the background flow into the tissue through the tip (both kinds of w0)
+K_W = 0.02               # w = w0 - K_W grad(u_t)
+K_R = 0.0                # w -= K_R v grad u: absorption radiation force, local Darcy drift (wcd/transport.py)
+K_G = 0.0                # w -= K_G v grad(u_t): Gor'kov drift of drug carriers, either sign (wcd/transport.py)
+K_C = 0.05               # decay rate
+T_RAMP_C = 0.2           # tip concentration C_in = 1 after a smooth ramp over T_RAMP_C
+# heat (one-way: the acoustics heat the tissue, the temperature rise enters the drug diffusion; wcd/heat.py)
+HEAT = False             # Pennes equation for the temperature rise (False: no heat solve, D independent of it)
+RHO = 1.0                # density in the heat source Q = RHO alpha omega^2 v^2 / c^4 (omega = 2 pi FREQ)
+RHO_CP = 5e-7            # volumetric heat capacity
+KAPPA_TH = 7e-8          # thermal conductivity
+PERF = 1e-6              # perfusion w_b rho_b c_b (perfusion length sqrt(KAPPA_TH/PERF), time RHO_CP/PERF)
+# === end of parameters ====================================================================================
+# === derived
+ranks = 8
+cells = 24576
+h_min = 0.0625
+h_max = 0.10825317547305482
+tip = '6/16..10/16'
+dt = 0.004166666666666667
+dt_a_max = 0.0002348218182310917
+M = 18
+dt_a = 0.0002314814814814815
+dofs_u = 491520
+dofs_v = 245760
+dofs_C = 245760
+checkpoint = '~/westervelt_firedrake_data/multiphysics/runs/cube3d_N16_us_on/fields.h5'
