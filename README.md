@@ -19,19 +19,23 @@ tumour; the colours show the pressure on the plane through the beam axis. With u
 Acoustic potential $u$ (Westervelt equation), temperature rise $\vartheta$ (Pennes bioheat equation) and drug
 concentration $C$ (convection–diffusion–reaction):
 
-$$
+```math
 (1 - 2\beta u_t)\,u_{tt} - \nabla\cdot\left(c^2 \nabla u + \alpha \nabla u_t\right) = 0,
-$$
+```
 
-$$
+```math
 \rho c_p\,\vartheta_t - \nabla\cdot(\kappa\nabla\vartheta) + \mathrm{perf}\,\vartheta = \frac{\rho\,\alpha\,\omega^2}{c^4}\,u_t^2,
-$$
+```
 
-$$
+```math
 C_t + \nabla\cdot(\mathbf{w}\,C - D\,\nabla C) + k_C\,C = 0,
-\qquad D = D_0\,(1 + \gamma_D u_t^2)\,g(\vartheta),
-\qquad \mathbf{w} = \mathbf{w}_0 - k_w \nabla u_t .
-$$
+```
+
+with the drug diffusivity and velocity
+
+```math
+D = D_0\,(1 + \gamma_D u_t^2)\,g(\vartheta), \qquad \mathbf{w} = \mathbf{w}_0 - k_w \nabla u_t .
+```
 
 - **Ultrasound → drug:** the acoustic field raises the diffusivity $D$ and adds a drift to the velocity $\mathbf{w}$.
 - **Ultrasound → heat:** absorbed acoustic energy is the heat source.
